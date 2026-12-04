@@ -1,0 +1,95 @@
+@startuml
+title C++ · структуры данных и хранение
+skinparam classAttributeIconSize 0
+hide empty members
+
+interface IStructure {
+  + execute(cmd, tokens)
+  + print()
+  + save(out) const
+  + load(in)
+  + getType() const
+}
+class TokenList {
+  - items : string*
+  - count : int
+  - capacity : int
+  + push_back(value)
+  + operator[](index)
+}
+class Array {
+  - data : string*
+  - size : size_t
+  - capacity : size_t
+  + insertAt(index, value)
+  + removeAt(index)
+  + get(index)
+}
+class SList {
+  - head, tail : Node*
+  + insertHead(value)
+  + insertTail(value)
+  + remove(value)
+}
+class DList {
+  - head, tail : DNode*
+  + insertBefore(target, value)
+  + insertAfter(target, value)
+  + remove(value)
+}
+class Queue {
+  - head, tail : Node*
+  + insert(value)
+  + remove()
+}
+class Stack {
+  - head : Node*
+  + insert(value)
+  + remove()
+}
+class CompleteTree {
+  - root : TNode*
+  - nodeCount : int
+  + insert(value)
+  + search(value)
+  + check()
+}
+class HashTable {
+  - buckets : DList**
+  - cuckoo : string*
+  + chainPut(key, value)
+  + chainGet(key)
+  + cuckooPut(key, value)
+  + cuckooGet(key)
+}
+class PersistentHashTable {
+  - operations_ : vector<Operation>
+  + save(out) const
+  + load(in)
+}
+class Node <<struct>> {
+  + next : Node*
+}
+class DNode <<struct>> {
+  + prev, next : DNode*
+}
+class TNode <<struct>> {
+  + left, right : TNode*
+}
+
+IStructure ..> TokenList
+IStructure <|.. Array
+IStructure <|.. SList
+IStructure <|.. DList
+IStructure <|.. Queue
+IStructure <|.. Stack
+IStructure <|.. CompleteTree
+IStructure <|.. HashTable
+SList *-- Node
+Queue *-- Node
+Stack *-- Node
+DList *-- DNode
+CompleteTree *-- TNode
+HashTable *-- DList : корзины
+PersistentHashTable *-- HashTable
+@enduml

@@ -1,0 +1,89 @@
+@startuml
+title Go · структуры данных и хранение
+skinparam classAttributeIconSize 0
+hide empty members
+
+interface IStructure {
+  + Execute(cmd, tokens)
+  + Print()
+  + Save() string
+  + Load(data)
+  + GetType() byte
+}
+class TokenList <<type>> {
+  []string
+}
+class Array <<struct>> {
+  - data : []string
+  - size, capacity : int
+  + InsertAt(index, value)
+  + RemoveAt(index)
+  + Get(index)
+}
+class SList <<struct>> {
+  - head, tail : *Node
+  + InsertHead(value)
+  + InsertTail(value)
+  + Remove(value)
+}
+class DList <<struct>> {
+  - head, tail : *DNode
+  + InsertBefore(target, value)
+  + InsertAfter(target, value)
+  + Remove(value)
+}
+class Queue <<struct>> {
+  - head, tail : *Node
+  + Insert(value)
+  + Remove()
+}
+class Stack <<struct>> {
+  - head : *Node
+  + Insert(value)
+  + Remove()
+}
+class CompleteTree <<struct>> {
+  - root : *TNode
+  - nodeCount : int
+  + Insert(value)
+  + Search(value)
+  + Check()
+}
+class "lab2_tasks.HashTable" as LegacyHashTable <<struct>> {
+  - buckets : []*DList
+  - cuckoo : []string
+  + ChainPut(key, value)
+  + ChainGet(key)
+  + CuckooPut(key, value)
+  + CuckooGet(key)
+}
+class "storage.HashTable" as SavedHashTable <<struct>> {
+  - data : snapshot
+  + Marshal()
+}
+class Node <<struct>> {
+  + Next : *Node
+}
+class DNode <<struct>> {
+  + Prev, Next : *DNode
+}
+class TNode <<struct>> {
+  + Left, Right : *TNode
+}
+
+IStructure ..> TokenList
+IStructure <|.. Array
+IStructure <|.. SList
+IStructure <|.. DList
+IStructure <|.. Queue
+IStructure <|.. Stack
+IStructure <|.. CompleteTree
+IStructure <|.. LegacyHashTable
+SList *-- Node
+Queue *-- Node
+Stack *-- Node
+DList *-- DNode
+CompleteTree *-- TNode
+LegacyHashTable *-- DList : корзины
+SavedHashTable *-- LegacyHashTable
+@enduml

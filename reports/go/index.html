@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчёт о покрытии Go</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7f6; color: #162d29; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 64rem; margin: 0 auto; padding: clamp(1rem, 5vw, 3.5rem) 1rem; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.035em; }
+    p { margin: .45rem 0 1.5rem; color: #435a54; }
+    .table { overflow-x: auto; background: white; border: 1px solid #cfddd8; border-radius: .7rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .72rem 1rem; text-align: left; border-bottom: 1px solid #e0e9e5; }
+    thead { background: #193d34; color: white; }
+    tbody tr:nth-child(even) { background: #f7faf9; }
+    tbody tr:hover { background: #ecf5f1; }
+    tbody th { font-weight: 500; }
+    tfoot { background: #e8f1ed; font-weight: 700; }
+    tfoot th, tfoot td { border-bottom: 0; }
+    a { color: #135b48; text-underline-offset: .17em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .result { display: flex; gap: .65rem; align-items: center; justify-content: space-between; }
+    .result strong { min-width: 4.4em; text-align: right; font-variant-numeric: tabular-nums; }
+    meter { width: clamp(3.5rem, 12vw, 8rem); height: .8rem; }
+    meter::-webkit-meter-bar { background: #e0e9e5; border: 0; border-radius: 1rem; }
+    meter::-webkit-meter-optimum-value { background: currentColor; border-radius: 1rem; }
+    meter::-moz-meter-bar { background: currentColor; border-radius: 1rem; }
+    .low { color: #a3382a; }
+    .medium { color: #80510b; }
+    .high { color: #1c6f4a; }
+    @media (max-width: 36rem) {
+      th, td { padding: .6rem .48rem; }
+      meter { display: none; }
+      .result { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Отчёт о покрытии Go</h1>
+    <p>Покрытие инструкций тестами. Порог лабораторной работы — 85% по проекту.</p>
+    <div class="table">
+      <table aria-label="Покрытие инструкций по файлам">
+        <thead><tr>
+          <th scope="col">Файл</th><th scope="col" class="number">Покрыто</th>
+          <th scope="col" class="number">Всего</th><th scope="col">Покрытие</th>
+        </tr></thead>
+        <tbody>
+          
+          <tr><th scope="row"><a href="source.html#file0">lab2_tasks/z6_v2_vv1_doublehash.go</a></th>
+<td class="number">139</td><td class="number">147</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="94.5578231292517" aria-label="Покрытие"></meter>
+  <strong>94.6%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file1">storage/hash_table.go</a></th>
+<td class="number">28</td><td class="number">28</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="100" aria-label="Покрытие"></meter>
+  <strong>100.0%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file2">structures/array.go</a></th>
+<td class="number">78</td><td class="number">83</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="93.97590361445783" aria-label="Покрытие"></meter>
+  <strong>94.0%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file3">structures/dlist.go</a></th>
+<td class="number">114</td><td class="number">126</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="90.47619047619048" aria-label="Покрытие"></meter>
+  <strong>90.5%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file4">structures/node.go</a></th>
+<td class="number">3</td><td class="number">3</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="100" aria-label="Покрытие"></meter>
+  <strong>100.0%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file5">structures/queue.go</a></th>
+<td class="number">41</td><td class="number">46</td>
+<td><div class="result medium">
+  <meter min="0" max="100" value="89.1304347826087" aria-label="Покрытие"></meter>
+  <strong>89.1%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file6">structures/serialization.go</a></th>
+<td class="number">6</td><td class="number">6</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="100" aria-label="Покрытие"></meter>
+  <strong>100.0%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file7">structures/slist.go</a></th>
+<td class="number">95</td><td class="number">116</td>
+<td><div class="result low">
+  <meter min="0" max="100" value="81.89655172413794" aria-label="Покрытие"></meter>
+  <strong>81.9%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file8">structures/stack.go</a></th>
+<td class="number">40</td><td class="number">44</td>
+<td><div class="result high">
+  <meter min="0" max="100" value="90.9090909090909" aria-label="Покрытие"></meter>
+  <strong>90.9%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file9">structures/tree.go</a></th>
+<td class="number">80</td><td class="number">97</td>
+<td><div class="result low">
+  <meter min="0" max="100" value="82.47422680412372" aria-label="Покрытие"></meter>
+  <strong>82.5%</strong>
+</div></td>
+</tr>
+          
+          <tr><th scope="row"><a href="source.html#file10">structures/utils.go</a></th>
+<td class="number">1</td><td class="number">2</td>
+<td><div class="result low">
+  <meter min="0" max="100" value="50" aria-label="Покрытие"></meter>
+  <strong>50.0%</strong>
+</div></td>
+</tr>
+          
+        </tbody>
+        <tfoot><tr><th scope="row">Итого</th>
+<td class="number">625</td><td class="number">698</td>
+<td><div class="result medium">
+  <meter min="0" max="100" value="89.54154727793696" aria-label="Покрытие"></meter>
+  <strong>89.5%</strong>
+</div></td>
+</tr></tfoot>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+
