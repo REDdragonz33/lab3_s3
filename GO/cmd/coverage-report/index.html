@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчёт о покрытии Go</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7f6; color: #162d29; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 64rem; margin: 0 auto; padding: clamp(1rem, 5vw, 3.5rem) 1rem; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.035em; }
+    p { margin: .45rem 0 1.5rem; color: #435a54; }
+    .table { overflow-x: auto; background: white; border: 1px solid #cfddd8; border-radius: .7rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .72rem 1rem; text-align: left; border-bottom: 1px solid #e0e9e5; }
+    thead { background: #193d34; color: white; }
+    tbody tr:nth-child(even) { background: #f7faf9; }
+    tbody tr:hover { background: #ecf5f1; }
+    tbody th { font-weight: 500; }
+    tfoot { background: #e8f1ed; font-weight: 700; }
+    tfoot th, tfoot td { border-bottom: 0; }
+    a { color: #135b48; text-underline-offset: .17em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .result { display: flex; gap: .65rem; align-items: center; justify-content: space-between; }
+    .result strong { min-width: 4.4em; text-align: right; font-variant-numeric: tabular-nums; }
+    meter { width: clamp(3.5rem, 12vw, 8rem); height: .8rem; }
+    meter::-webkit-meter-bar { background: #e0e9e5; border: 0; border-radius: 1rem; }
+    meter::-webkit-meter-optimum-value { background: currentColor; border-radius: 1rem; }
+    meter::-moz-meter-bar { background: currentColor; border-radius: 1rem; }
+    .low { color: #a3382a; }
+    .medium { color: #80510b; }
+    .high { color: #1c6f4a; }
+    @media (max-width: 36rem) {
+      th, td { padding: .6rem .48rem; }
+      meter { display: none; }
+      .result { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Отчёт о покрытии Go</h1>
+    <p>Покрытие инструкций тестами. Порог лабораторной работы — 85% по проекту.</p>
+    <div class="table">
+      <table aria-label="Покрытие инструкций по файлам">
+        <thead><tr>
+          <th scope="col">Файл</th><th scope="col" class="number">Покрыто</th>
+          <th scope="col" class="number">Всего</th><th scope="col">Покрытие</th>
+        </tr></thead>
+        <tbody>
+          {{range .Files}}
+          <tr><th scope="row"><a href="source.html#{{.Anchor}}">{{.Name}}</a></th>{{template "cells" .Counts}}</tr>
+          {{end}}
+        </tbody>
+        <tfoot><tr><th scope="row">Итого</th>{{template "cells" .Total}}</tr></tfoot>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+{{define "cells"}}
+<td class="number">{{.Covered}}</td><td class="number">{{.Total}}</td>
+<td>{{if .Total}}<div class="result {{.Level}}">
+  <meter min="0" max="100" value="{{.Percent}}" aria-label="Покрытие"></meter>
+  <strong>{{printf "%.1f" .Percent}}%</strong>
+</div>{{else}}—{{end}}</td>
+{{end}}
